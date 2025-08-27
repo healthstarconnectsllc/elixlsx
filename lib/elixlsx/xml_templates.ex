@@ -425,7 +425,7 @@ defmodule Elixlsx.XMLTemplates do
       |> Enum.sort()
       |> Enum.dedup()
 
-    unless Enum.empty?(col_indices) do
+    if !Enum.empty?(col_indices) do
       cols =
         col_indices
         |> Stream.map(
@@ -446,7 +446,7 @@ defmodule Elixlsx.XMLTemplates do
   end
 
   defp make_max_outline_level_row(row_outline_levels) do
-    unless row_outline_levels === %{} do
+    if row_outline_levels !== %{} do
       max_outline_level_row =
         Map.values(row_outline_levels)
         |> Enum.max()
